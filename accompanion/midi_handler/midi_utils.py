@@ -58,11 +58,11 @@ def write_midi(
     accumulate over a long performance the way per-delta rounding does.
 
     Args:
-        output_path str: where to write the file
-        tracks list: ``(track name, [(mido.Message, seconds), ...])`` pairs.
+        output_path (str): where to write the file
+        tracks (list): ``(track name, [(mido.Message, seconds), ...])`` pairs.
             An empty track is written as an empty track, not skipped.
-        ticks_per_beat int: the file's time division
-        tempo int: microseconds per beat, written as a `set_tempo` meta
+        ticks_per_beat (int): the file's time division
+        tempo (int): microseconds per beat, written as a `set_tempo` meta
             message so the file's seconds survive being read back
     """
     midi = mido.MidiFile(type=1, ticks_per_beat=ticks_per_beat)
@@ -89,8 +89,8 @@ def close_sounding_notes(messages, end):
     reads as one stuck sound.
 
     Args:
-        messages list: ``(mido.Message, seconds)`` pairs
-        end float: when to release, in the same seconds
+        messages (list): ``(mido.Message, seconds)`` pairs
+        end (float): when to release, in the same seconds
     """
     sounding = []
     for message, _ in messages:
@@ -128,7 +128,7 @@ def midi_file_from_midi_msg(midi_msg_list, output_path):
     timeline; `write_midi` is the one to use for several parts at once.
 
     Args:
-        midi_msg_list list: the list of pairs (midi_msg, time_stamp)
-        output_path str: the path of the output midi file
+        midi_msg_list (list): the list of pairs (midi_msg, time_stamp)
+        output_path (str): the path of the output midi file
     """
     return write_midi(output_path, [("performance", list(midi_msg_list))])
