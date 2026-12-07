@@ -40,6 +40,7 @@ def dummy_pipeline(inputs):
 def midi_messages_to_framed_midi(midi_msgs, msg_times, polling_period, pipeline):
     """
     Convert a list of MIDI messages to a framed MIDI representation
+
     Parameters
     ----------
     midi_msgs: list of mido.Message

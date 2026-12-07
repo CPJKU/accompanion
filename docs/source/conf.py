@@ -53,7 +53,8 @@ autodoc_default_options = {
     "undoc-members": True,
     "show-inheritance": True,
 }
-napoleon_google_docstring = False
+# Most docstrings are numpy style, a few use Google style "Args:".
+napoleon_google_docstring = True
 napoleon_numpy_docstring = True
 napoleon_use_ivar = True
 

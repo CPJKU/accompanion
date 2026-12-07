@@ -80,19 +80,20 @@ class MidiRouter(object):
     handled separately.
 
     This class can be used to:
-    - create a midirouter = MidiRouter(**kwargs) with
-    a number of (partial) port names or fluidsynths
+
+    - create a midirouter: ``midirouter = MidiRouter(**kwargs)`` with
+      a number of (partial) port names or fluidsynths
     - poll a specific port: e.g.
-    midirouter.solo_input_to_accompaniment_port.poll()
+      ``midirouter.solo_input_to_accompaniment_port.poll()``
     - send on a specific port: e.g.
-    midirouter.acc_output_to_sound_port.send(msg)
-    - open all set ports: midirouter.open_ports()
-    - close all set ports: midirouter.close_ports()
-    - panic reset all ports: midirouter.panic()
+      ``midirouter.acc_output_to_sound_port.send(msg)``
+    - open all set ports: ``midirouter.open_ports()``
+    - close all set ports: ``midirouter.close_ports()``
+    - panic reset all ports: ``midirouter.panic()``
     - get the full name of the used midi ports: e.g.
-    midirouter.solo_input_to_accompaniment_port_name
-    (DON'T use this name to open, close, etc with it,
-    use the midirouter functions instead)
+      ``midirouter.solo_input_to_accompaniment_port_name``
+      (DON'T use this name to open, close, etc with it,
+      use the midirouter functions instead)
 
     Args:
         solo_input_to_accompaniment_port_name (string):
